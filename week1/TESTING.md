@@ -10,6 +10,7 @@ Environment:
 Command:
 
 ```text
+cd week1
 .venv/bin/python -m unittest -v test_expense_analysis.py
 ```
 
