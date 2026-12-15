@@ -1,0 +1,49 @@
+CLASSIFICATION — built-in scikit-learn wine dataset
+Features: 13 measured wine attributes
+Target: cultivar class (0, 1, or 2; three labeled classes)
+Split: 133 development rows / 45 held-out rows (stratified, test_size=0.25, random_state=42)
+Validation: stratified 5-fold cross-validation on development rows
+Scaling: StandardScaler is inside each classifier pipeline
+
+Validation accuracy (mean +/- standard deviation):
+  Logistic regression: 0.9775 +/- 0.0184
+  K-nearest neighbors (k=5): 0.9553 +/- 0.0431
+  Support vector machine (RBF): 0.9926 +/- 0.0148
+Selected using development validation only: Support vector machine (RBF)
+Held-out accuracy: 0.9778 (44/45 correct)
+Held-out examples (true class -> predicted class):
+  class_0 -> class_0
+  class_1 -> class_1
+  class_0 -> class_0
+  class_0 -> class_0
+  class_1 -> class_1
+  class_0 -> class_0
+  class_0 -> class_0
+  class_1 -> class_1
+Observation: cross-validation compares models without using the held-out examples for selection.
+
+REGRESSION — self-created fictional numeric data
+Feature: one input value x (includes negative values, zero, and duplicates)
+Target: continuous y = 4 + 0.8x + 0.45x^2 + fixed small noise
+Split: 13 development rows / 5 held-out rows (test_size=0.25, random_state=42)
+Validation: 4-fold cross-validation on the same development split
+
+Validation R-squared (mean +/- standard deviation):
+  Dummy mean regressor: -44.3265 +/- 72.4284
+  Linear regression: -13.1050 +/- 23.0172
+  Polynomial regression (degree 2): 0.9033 +/- 0.1553
+Selected using development validation only: Polynomial regression (degree 2)
+Held-out metrics (each model fitted on the same development rows):
+  Dummy mean regressor: MAE=9.3038, RMSE=9.7170, R-squared=-11.0143
+  Linear regression: MAE=10.1968, RMSE=12.7013, R-squared=-19.5270
+  Polynomial regression (degree 2): MAE=0.5616, RMSE=0.6204, R-squared=0.9510
+Held-out numeric predictions from Polynomial regression (degree 2):
+  actual=11.450 -> predicted=10.612
+  actual=7.200 -> predicted=7.579
+  actual=9.850 -> predicted=10.712
+  actual=4.700 -> predicted=4.148
+  actual=4.300 -> predicted=4.123
+Observation: the quadratic pipeline can represent the curved data pattern; the dummy regressor is a constant-mean baseline.
+A regression result is numeric because it estimates a continuous quantity. Classification instead assigns an input to a labeled category.
+
+Limits: results describe these fixed splits and teaching datasets only. They do not establish performance on unrelated real-world data or a deployment. The synthetic regression sample is small and intentionally simple.
