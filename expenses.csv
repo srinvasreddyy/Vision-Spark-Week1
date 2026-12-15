@@ -1,0 +1,19 @@
+date,category,description,amount
+2026-01-02,Groceries,Supermarket groceries,125.50
+2026-01-03,Transport,Bus pass,45.00
+2026-01-04,Rent,Monthly apartment rent,1200.00
+2026-01-06,Dining,Lunch at cafe,38.75
+2026-01-08,Groceries,Weekly groceries,92.40
+2026-01-09,Utilities,Water bill,
+2026-01-11,Transport,Taxi fare,30.25
+2026-01-13,,Fuel for commute,55.00
+2026-01-14,Dining,Dinner with friends,67.20
+2026-01-16,Groceries,Supermarket groceries,125.50
+2026-01-18,Utilities,Internet bill,60.00
+2026-01-20,Entertainment,Movie tickets,32.00
+2026-01-22,Transport,,
+2026-01-24,Dining,Online food order,-12.00
+2026-01-26,Groceries,Duplicate groceries,92.40
+2026-01-26,Groceries,Duplicate groceries,92.40
+2026-01-28,Transport,Bus top-up,0.00
+,Utilities,Missing date bill,42.00
